@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Concert Booking — global stage theme
+   ------------------------------------------------------------
+   A dark, sophisticated stage feel with subtle neon accents.
+   Customize the CSS variables below to adjust the palette.
+   ============================================================ */
+
+@theme {
+  --color-stage-bg: #08070d;
+  --color-stage-panel: #100e1a;
+  --color-stage-panel-2: #161427;
+  --color-stage-border: #2a2740;
+  --color-stage-text: #ece9f7;
+  --color-stage-muted: #8d89a8;
+
+  --color-neon-violet: #8b5cf6;
+  --color-neon-fuchsia: #d946ef;
+  --color-neon-amber: #f59e0b;
+  --color-neon-cyan: #22d3ee;
+
+  --font-display: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--color-stage-bg);
+  color: var(--color-stage-text);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Stage backdrop: subtle radial spotlights and grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(60rem 40rem at 10% -10%, rgba(139, 92, 246, 0.18), transparent 60%),
+    radial-gradient(50rem 30rem at 110% 10%, rgba(217, 70, 239, 0.14), transparent 60%),
+    radial-gradient(40rem 30rem at 50% 120%, rgba(34, 211, 238, 0.10), transparent 60%);
+}
+
+/* Reusable utility classes */
+@layer components {
+  .glass-panel {
+    background: linear-gradient(180deg, rgba(22, 20, 39, 0.85), rgba(16, 14, 26, 0.85));
+    border: 1px solid var(--color-stage-border);
+    backdrop-filter: blur(10px);
+  }
+
+  .neon-text {
+    background: linear-gradient(90deg, #c4b5fd, #f0abfc, #fcd34d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .neon-ring {
+    box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.4),
+      0 10px 40px -10px rgba(139, 92, 246, 0.5),
+      0 0 60px -20px rgba(217, 70, 239, 0.45);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #8b5cf6, #d946ef);
+    color: white;
+    padding: 0.7rem 1.2rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.6);
+  }
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 18px 50px -10px rgba(217, 70, 239, 0.55);
+  }
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--color-stage-text);
+    border: 1px solid var(--color-stage-border);
+    padding: 0.6rem 1rem;
+    border-radius: 0.75rem;
+    font-weight: 500;
+    transition: background 0.2s ease;
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .btn-heidi {
+    background: linear-gradient(135deg, #f59e0b, #ef4444 60%, #d946ef);
+    color: white;
+    padding: 0.85rem 1.2rem;
+    border-radius: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    box-shadow: 0 10px 35px -10px rgba(245, 158, 11, 0.5),
+      0 0 0 1px rgba(245, 158, 11, 0.3) inset;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+  }
+  .btn-heidi:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 18px 50px -10px rgba(239, 68, 68, 0.55);
+  }
+
+  .field {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--color-stage-border);
+    color: var(--color-stage-text);
+    padding: 0.7rem 0.9rem;
+    border-radius: 0.65rem;
+    width: 100%;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-neon-violet);
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.18);
+  }
+
+  .label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-stage-muted);
+    margin-bottom: 0.35rem;
+    display: block;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .card {
+    background: linear-gradient(180deg, rgba(22, 20, 39, 0.9), rgba(16, 14, 26, 0.9));
+    border: 1px solid var(--color-stage-border);
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(139, 92, 246, 0.5);
+    box-shadow: 0 25px 60px -25px rgba(139, 92, 246, 0.45);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-stage-border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--color-stage-muted);
+  }
+  .chip-success {
+    color: #34d399;
+    border-color: rgba(52, 211, 153, 0.35);
+    background: rgba(52, 211, 153, 0.08);
+  }
+  .chip-warn {
+    color: #fbbf24;
+    border-color: rgba(251, 191, 36, 0.35);
+    background: rgba(251, 191, 36, 0.08);
+  }
+  .chip-danger {
+    color: #f87171;
+    border-color: rgba(248, 113, 113, 0.35);
+    background: rgba(248, 113, 113, 0.08);
+  }
+}
